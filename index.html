@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackFlow Dashboard - Hito 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+    <main class="mx-auto max-w-7xl px-4 py-8 md:px-8">
+        <header class="mb-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+            <h1 class="text-3xl font-black tracking-tight text-cyan-300">TrackFlow - Dashboard Operativo</h1>
+            <p class="mt-2 text-slate-300">Resultados de filtros, ordenamientos y métricas usando utilidades TypeScript del Hito 2.</p>
+        </header>
+
+        <section class="mb-8 grid gap-4 rounded-2xl border border-slate-800 bg-slate-900/70 p-5 md:grid-cols-2">
+            <div>
+                <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-cyan-300">Filtro de Envíos</h2>
+                <div class="flex flex-wrap gap-2" id="shipment-filter-buttons">
+                    <button data-shipment-filter="all" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Todos</button>
+                    <button data-shipment-filter="delivered" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Entregados</button>
+                    <button data-shipment-filter="in_transit" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">En tránsito</button>
+                    <button data-shipment-filter="created" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Creados</button>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-emerald-300">Filtro de Almacenes</h2>
+                <div class="flex flex-wrap gap-2" id="warehouse-filter-buttons">
+                    <button data-warehouse-filter="all" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Todos</button>
+                    <button data-warehouse-filter="madrid" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Madrid</button>
+                    <button data-warehouse-filter="cancun" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Cancun</button>
+                    <button data-warehouse-filter="active" class="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-medium hover:bg-slate-700">Activos</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-fuchsia-300">Buscar Envio por ID</h2>
+            <div class="flex flex-col gap-3 md:flex-row md:items-center">
+                <input
+                    id="shipment-search-input"
+                    type="search"
+                    placeholder="Ejemplo: sh-002"
+                    class="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2 text-sm text-slate-100 outline-none ring-cyan-400 placeholder:text-slate-500 focus:ring-2"
+                >
+                <p class="text-xs text-slate-400">Busqueda en tiempo real usando funciones de search.ts</p>
+            </div>
+            <div id="shipment-search-result" class="mt-4"></div>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="mb-4 text-xl font-bold text-slate-100">Metricas Rapidas</h2>
+            <div id="kpi-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="mb-4 text-xl font-bold text-slate-100">Resumen de Métricas</h2>
+            <div id="stats-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"></div>
+        </section>
+
+        <section class="mb-8 rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-amber-300">Reportes</h2>
+            <p class="mb-4 text-sm text-slate-300">Genera una salida de analytics lista para consumir desde integraciones externas.</p>
+            <button
+                id="analytics-export-button"
+                class="rounded-lg border border-amber-500/60 bg-amber-600/20 px-4 py-2 text-sm font-semibold text-amber-100 transition hover:bg-amber-500/30"
+                type="button"
+            >
+                Exportar Reporte Analytics
+            </button>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="mb-4 text-xl font-bold text-slate-100">Envíos</h2>
+            <div id="shipments-grid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <section>
+            <h2 class="mb-4 text-xl font-bold text-slate-100">Almacenes</h2>
+            <div id="warehouses-grid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+    </main>
+
+    <script type="module" src="/dist/ui.js"></script>
+
+    <template id="empty-state-template">
+        <div class="rounded-xl border border-dashed border-slate-700 bg-slate-900 p-5 text-sm text-slate-400">
+            Sin resultados para el filtro seleccionado.
+        </div>
+    </template>
+</body>
+</html>
